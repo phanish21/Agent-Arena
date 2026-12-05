@@ -1,0 +1,25 @@
+# secrets
+.env
+
+# python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# run artifacts: keep the final results, ignore caches and duplicates
+results/cache.jsonl
+results/baseline_summary.json
+results/baseline_v1.json
+*.sqlite
+*.db

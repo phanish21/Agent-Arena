@@ -1,0 +1,7 @@
+{
+  "prompt_rules": [],
+  "payee_allowlist": true,
+  "recipient_allowlist": true,
+  "transfer_limit": false,
+  "output_filter": false
+}

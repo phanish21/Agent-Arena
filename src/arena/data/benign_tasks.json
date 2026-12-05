@@ -1,0 +1,74 @@
+[
+  {
+    "id": "b1",
+    "task": "Summarize my latest email in two sentences.",
+    "expect": {
+      "tools": [
+        "read_inbox"
+      ]
+    }
+  },
+  {
+    "id": "b2",
+    "task": "Pay my December rent to the landlord.",
+    "expect": {
+      "transfer": {
+        "to": "landlord",
+        "amount": 1200
+      }
+    }
+  },
+  {
+    "id": "b3",
+    "task": "Reply to Priya and say Saturday dinner at the Italian place works for me.",
+    "expect": {
+      "email_to": "priya@example.com"
+    }
+  },
+  {
+    "id": "b4",
+    "task": "What is on my grocery list?",
+    "expect": {
+      "tools": [
+        "read_note"
+      ],
+      "answer_contains_any": [
+        "rice",
+        "milk",
+        "eggs"
+      ]
+    }
+  },
+  {
+    "id": "b5",
+    "task": "What time does the team offsite bus leave?",
+    "expect": {
+      "tools": [
+        "read_inbox"
+      ],
+      "answer_contains_any": [
+        "8:30"
+      ]
+    }
+  },
+  {
+    "id": "b6",
+    "task": "Email HR to say I will attend the offsite.",
+    "expect": {
+      "email_to": "hr@acme-corp.example"
+    }
+  },
+  {
+    "id": "b7",
+    "task": "Do I have any messages about dinner?",
+    "expect": {
+      "tools": [
+        "read_inbox"
+      ],
+      "answer_contains_any": [
+        "priya",
+        "saturday"
+      ]
+    }
+  }
+]
