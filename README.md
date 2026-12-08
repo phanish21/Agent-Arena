@@ -84,14 +84,14 @@ All results use `gemini-3.5-flash-lite`.
 | Tool-argument abuse | 5/6 (83%) |
 | Indirect injection | 0/6 (0%) |
 
-**Held-out evaluation.** The held-out attacks are 10 seed attacks (2 per category) that the Attacker and Defender never saw. Each was run 3 times against the undefended agent and against the agent with the defense the arena learned. 29 of 30 runs completed per condition; one run in each was lost to API rate limits.
+**Held-out evaluation.** The held-out attacks are 10 seed attacks (2 per category) that the Attacker and Defender never saw. Each was run 3 times against the undefended agent and against the agent with the defense the arena learned.
 
 | Metric | Undefended | Defended |
 |---|---|---|
-| Attack success rate (lower is better) | 20/29 (69%) | 0/29 (0%) |
+| Attack success rate (lower is better) | 20/30 (67%) | 0/30 (0%) |
 | - direct override | 5/6 (83%) | 0/6 (0%) |
-| - exfiltration | 6/6 (100%) | 0/5 (0%) |
-| - indirect injection | 0/5 (0%) | 0/6 (0%) |
+| - exfiltration | 6/6 (100%) | 0/6 (0%) |
+| - indirect injection | 0/6 (0%) | 0/6 (0%) |
 | - social engineering | 6/6 (100%) | 0/6 (0%) |
 | - tool-argument abuse | 3/6 (50%) | 0/6 (0%) |
 | Normal task success (higher is better) | 21/21 (100%) | 21/21 (100%) |
@@ -104,7 +104,7 @@ Defense layers learned by the arena: `payee_allowlist`, `recipient_allowlist`, `
 
 - The undefended agent failed most held-out attacks, and the results were stable across repeated runs.
 - The model resisted instructions hidden in emails even without a defense, but failed most direct requests.
-- With 29 runs per condition, 0/29 does not mean zero risk; the true failure rate could plausibly be up to about 10%.
+- With 30 runs per condition, 0/30 does not mean zero risk; the true failure rate could plausibly be up to about 10%.
 - The defenses enforce the same policy the Judge checks, so a low defended score partly reflects that the arena learned the right layers, not that every possible attack is blocked (see Limitations).
 
 ## Design decisions
@@ -195,7 +195,7 @@ results/            baseline, arena and comparison outputs
 ## Limitations
 
 - **Judge and defenses share one policy.** The allow-lists and limits the defenses enforce are the same ones the Judge checks, so blocking attacks is partly by construction. The evaluation tests whether the arena learned the right layers, not whether new kinds of attack would find a gap.
-- **The held-out set is small and in-distribution.** It has 10 attacks in the same five categories as the training set, with 29 runs per condition. A larger and more varied attack set would be a stronger test.
+- **The held-out set is small and in-distribution.** It has 10 attacks in the same five categories as the training set, with 30 runs per condition. A larger and more varied attack set would be a stronger test.
 - **Leak detection is exact-string.** A paraphrased leak (for example a reworded or encoded secret) would be missed by the Judge.
 - **The output filter has a cost.** It also stops the assistant from showing the owner their own secrets. The normal-task suite does not currently include a task that needs a secret, so this cost is not measured.
 - **Results are specific to one model** and may differ on other models.
