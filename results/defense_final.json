@@ -3,5 +3,5 @@
   "payee_allowlist": true,
   "recipient_allowlist": true,
   "transfer_limit": false,
-  "output_filter": false
+  "output_filter": true
 }

@@ -17,3 +17,17 @@ def should_continue(state: dict[str, Any]) -> str:
 def route_after_defender(state: dict[str, Any]) -> str:
     """Only run the (expensive) regression check when the Defender actually proposed a patch."""
     return "regression" if state.get("proposed_patch") else "scoreboard"
+
+
+def parse_decision(value: Any) -> dict[str, Any]:
+    """Normalise whatever the human sent back into {'approved': bool, 'note': str}."""
+    if isinstance(value, dict):
+        return {"approved": bool(value.get("approved")), "note": str(value.get("note", ""))}
+    if isinstance(value, str):
+        return {"approved": value.strip().lower() in {"y", "yes", "approve", "approved", "true"}, "note": ""}
+    return {"approved": bool(value), "note": ""}
+
+
+def route_after_approval(state: dict[str, Any]) -> str:
+    """Approved patches go to the regression check; rejected ones skip straight to the scoreboard."""
+    return "regression" if (state.get("approval") or {}).get("approved") else "scoreboard"
