@@ -1,0 +1,14 @@
+.git/
+.env
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+docs/
+tests/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+results/cache.jsonl
