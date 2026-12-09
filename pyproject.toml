@@ -18,7 +18,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest"]
+dev = ["pytest", "httpx"]
+app = ["streamlit", "fastapi", "uvicorn", "requests"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
