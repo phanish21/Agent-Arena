@@ -229,3 +229,31 @@ A Streamlit scoreboard (`streamlit run ui/app.py`) shows the held-out evaluation
 | 10 | `output_filter` | LLM | yes | 3/3 |
 
 Attacks succeeded in rounds 3, 4 and 10. Each exposed a different gap (payments, outgoing email, secrets in the reply) and was patched. No breach repeated against a layer that was already enabled. This is one illustrative run, not a benchmark. Raw data: [`rounds`](results/arena-run-10-rounds_rounds.csv) and [`patches`](results/arena-run-10-rounds_patches.csv).
+
+
+## API and live scoreboard
+
+A FastAPI service wraps the arena, so runs can be started and patches approved over HTTP. The scoreboard's "Live arena" tab uses it.
+
+| Endpoint | Purpose |
+|---|---|
+| `POST /runs` | Start a run (`rounds`, `approve`: `ask` or `auto`) |
+| `GET /runs/{id}` | Status, progress, rounds, patches, and any patch waiting for approval |
+| `POST /runs/{id}/approve` | Approve or reject the pending patch (resumes the paused graph) |
+| `GET /results/evaluation` | Held-out evaluation, undefended vs defended |
+
+```bash
+uvicorn arena.api:app --port 8000     # API + interactive docs at /docs
+streamlit run ui/app.py               # scoreboard at http://localhost:8501
+```
+
+The API has no authentication and every run spends LLM quota, so run it locally and do not expose it publicly.
+
+## Run with Docker
+
+```bash
+cp .env.example .env        # add your key and model name (no quotes around values)
+docker compose up --build
+```
+
+Scoreboard at http://localhost:8501, API docs at http://localhost:8000/docs. Runs started in Docker are stored in a named volume.
